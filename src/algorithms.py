@@ -59,7 +59,8 @@ class MAP_ELITES():
             print('GENERATION: {}'.format(gen))
             self.do_one_generation(gen)
             self.record_keeping(gen)
-            self.pickle_map()
+            # Disabled per-generation full archive pickling to avoid excessive memory/disk usage
+            # self.pickle_map()
 
             if gen % self.args.gif_every == 0 or gen == self.args.nr_generations:
                 self.args.path_to_ind = os.path.join(self.args.rundir, 'to_record/best.pkl')
@@ -142,9 +143,7 @@ class MAP_ELITES():
         else:
             if best_ind.fitness > self.best_fitness:
                 self.best_fitness = best_ind.fitness
-        # also save the current map 
-        with open(os.path.join(self.args.rundir, 'to_record', 'map.pkl'), 'wb') as f:
-            pickle.dump(self.map, f, protocol=-1)
+        # Full archive (map.pkl) dumping removed to prevent OOM/segfault crashes on long runs
         # print some useful stuf to the screen
         self.map.print_map()
 

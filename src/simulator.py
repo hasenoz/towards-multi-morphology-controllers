@@ -70,6 +70,7 @@ def simulate_ind(sim_pair):
                 break
         cum_rewards.append(cum_reward)
     cum_reward = np.mean(cum_rewards)
+    env.close()
     return ind, body_name, cum_reward
 
 def simulate_population(population, **kwargs):

@@ -17,15 +17,15 @@ parser.add_argument('--task', '-t', help='specify the task',
                     choices=['Walker-v0', 'BridgeWalker-v0'], default='Walker-v0')
 # evolutionary algorithm related arguments
 parser.add_argument('--evolutionary_algorithm', '-ea', type=str,
-                    choices=['afpo', 'qd'], help='choose the evolutionary algorithm')
-parser.add_argument('-nrp', '--nr_parents', type=int,
+                    choices=['afpo', 'qd'], default='afpo', help='choose the evolutionary algorithm')
+parser.add_argument('-nrp', '--nr_parents', default=100, type=int,
                      help='number of parents')
 parser.add_argument('-nrg', '--nr_generations', type=int,
-                     help='number of generations')
+                     help='number of generations', default=100)
 parser.add_argument('--nr_random_individual', '-nri', type=int, 
-                    help='Number of random individuals to insert each generation')
+                    help='Number of random individuals to insert each generation', default=5)
 parser.add_argument('-jt', '--job_type', type=str, 
-                    help='job type', choices=['optimizeBrain', 'cooptimize'])
+                    help='job type', choices=['optimizeBrain', 'cooptimize'], default='cooptimize')
 # softrobot related arguments
 parser.add_argument('--use_fixed_body', '-ufbo',
                     help='use fixed body/ies', action='store_true')

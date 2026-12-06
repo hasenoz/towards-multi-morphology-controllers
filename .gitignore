@@ -3,3 +3,11 @@ src/__pycache__
 archives
 datasets
 distilled_controllers
+__pycache__/
+*.pyc
+softrobot-env/
+.venv/
+venv/
+*.tar.gz
+*.whl
+.DS_Store
